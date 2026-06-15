@@ -1,0 +1,928 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Open Growth — Free Websites for Serious Businesses</title>
+  <meta name="description" content="Open Growth builds high-converting websites for growing companies at zero cost. When you're ready to scale, we're already in your corner." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } }
+    }
+  </script>
+
+  <style>
+    :root {
+      --bg:           #090909;
+      --surface:      #0e0e0e;
+      --border:       #1a1a1a;
+      --blue:         #1B6FFF;
+      --blue-h:       #4D8FFF;
+      --white:        #ffffff;
+      --gray-3:       #bbbbbb;
+      --gray-5:       #777777;
+      --gray-6:       #555555;
+      --gray-7:       #444444;
+      --gray-9:       #222222;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Inter', system-ui, sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── Typography ── */
+    .display {
+      font-weight: 900;
+      letter-spacing: -0.035em;
+      line-height: 1;
+      color: var(--white);
+    }
+    .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--blue);
+      margin-bottom: 16px;
+    }
+
+    /* ── Navbar ── */
+    #nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 50;
+      transition: background 0.3s, border-color 0.3s, backdrop-filter 0.3s;
+      border-bottom: 1px solid transparent;
+    }
+    #nav.scrolled {
+      background: rgba(9,9,9,0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom-color: var(--border);
+    }
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      text-decoration: none;
+    }
+    .nav-logo-mark {
+      width: 26px;
+      height: 26px;
+      background: var(--blue);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .nav-logo-text {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--white);
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 14px;
+      color: var(--gray-5);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+
+    /* ── Buttons ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      transition: background 0.2s, border-color 0.2s;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary {
+      background: var(--blue);
+      color: var(--white);
+    }
+    .btn-primary:hover { background: var(--blue-h); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--white);
+      border: 1px solid #333;
+    }
+    .btn-ghost:hover { border-color: var(--white); }
+    .btn-sm  { font-size: 14px; padding: 9px 18px; }
+    .btn-md  { font-size: 15px; padding: 14px 28px; }
+    .btn-lg  { font-size: 17px; padding: 18px 40px; }
+
+    /* ── Hero ── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-top: 64px;
+      overflow: hidden;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.022) 1px, transparent 1px),
+        linear-gradient(to right, rgba(255,255,255,0.022) 1px, transparent 1px);
+      background-size: 80px 80px;
+    }
+    .hero-inner {
+      position: relative;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 120px 24px 100px;
+    }
+    .glow {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .glow-hero {
+      width: 900px;
+      height: 600px;
+      top: 40%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(27,111,255,0.1) 0%, transparent 68%);
+    }
+    .glow-footer {
+      width: 1000px;
+      height: 600px;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(27,111,255,0.09) 0%, transparent 68%);
+    }
+
+    /* Hero badge */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid rgba(27,111,255,0.38);
+      background: rgba(27,111,255,0.08);
+      border-radius: 100px;
+      padding: 6px 14px;
+      margin-bottom: 36px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--blue);
+    }
+    .badge-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--blue);
+      border-radius: 50%;
+      flex-shrink: 0;
+      animation: pulse 2.2s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0.35; }
+    }
+
+    /* Hero stats */
+    .stat-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 72px;
+    }
+    .stat {
+      border-left: 1px solid var(--gray-9);
+      padding-left: 24px;
+    }
+    .stat-value {
+      font-size: 2.6rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      line-height: 1;
+    }
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray-6);
+      margin-top: 6px;
+    }
+
+    /* ── Trust strip ── */
+    .trust-strip {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 18px 24px;
+    }
+    .trust-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 12px 20px;
+      font-size: 13px;
+      color: #383838;
+    }
+    .trust-sep { color: #1e1e1e; }
+
+    /* ── Sections ── */
+    .section {
+      padding: 120px 24px;
+      border-top: 1px solid var(--border);
+    }
+    .section-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+    .section-head { margin-bottom: 72px; }
+
+    /* ── Card grid ── */
+    .card-grid {
+      display: grid;
+      gap: 1px;
+      background: var(--border);
+    }
+    .card {
+      background: var(--bg);
+      padding: 32px;
+      transition: background 0.2s;
+    }
+    .card:hover { background: #0e0e0e; }
+    .card-cols-4 { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .card-cols-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+
+    /* Card step number */
+    .step-num {
+      font-size: 2.4rem;
+      font-weight: 900;
+      letter-spacing: -0.04em;
+      color: var(--blue);
+      margin-bottom: 20px;
+      font-variant-numeric: tabular-nums;
+    }
+    .step-time {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #333;
+      margin-bottom: 10px;
+    }
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 10px;
+    }
+    .card-body {
+      font-size: 14px;
+      line-height: 1.78;
+      color: var(--gray-6);
+    }
+
+    /* Icon */
+    .card-icon {
+      margin-bottom: 22px;
+      color: var(--blue);
+    }
+
+    /* ── Why section ── */
+    .why-section {
+      padding: 120px 24px;
+      border-top: 1px solid var(--border);
+      background: rgba(27,111,255,0.025);
+    }
+
+    /* ── Testimonials ── */
+    .quote { font-size: 15px; line-height: 1.8; color: var(--gray-3); margin-bottom: 28px; }
+    .quote-name { font-size: 14px; font-weight: 600; }
+    .quote-role { font-size: 13px; color: var(--gray-6); margin-top: 2px; }
+
+    /* ── FAQ ── */
+    .faq-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+    .faq-sticky { position: sticky; top: 88px; }
+    .faq-list { display: flex; flex-direction: column; gap: 1px; }
+    .faq-item { border: 1px solid var(--border); }
+    .faq-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      padding: 22px 24px;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      transition: background 0.2s;
+    }
+    .faq-btn:hover { background: #0e0e0e; }
+    .faq-btn.open  { background: #0e0e0e; }
+    .faq-icon {
+      flex-shrink: 0;
+      width: 18px;
+      height: 18px;
+      color: #444;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .faq-btn.open .faq-icon { transform: rotate(45deg); color: var(--blue); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease;
+    }
+    .faq-answer-body {
+      padding: 0 24px 22px;
+      font-size: 14px;
+      line-height: 1.8;
+      color: var(--gray-7);
+    }
+
+    /* ── Footer CTA ── */
+    .footer-cta {
+      padding: 160px 24px;
+      border-top: 1px solid var(--border);
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 24px;
+      list-style: none;
+    }
+    .footer-links a {
+      font-size: 13px;
+      color: #444;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .footer-links a:hover { color: var(--white); }
+    .footer-copy { font-size: 13px; color: #2e2e2e; }
+
+    /* ── Scroll animations ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+    .fade-up.in { opacity: 1; transform: translateY(0); }
+    .d1 { transition-delay: 0.10s; }
+    .d2 { transition-delay: 0.20s; }
+    .d3 { transition-delay: 0.30s; }
+    .d4 { transition-delay: 0.40s; }
+
+    /* Hero entrance */
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(22px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .h1 { opacity: 0; animation: slideUp 0.65s ease forwards; animation-delay: 0.04s; }
+    .h2 { opacity: 0; animation: slideUp 0.65s ease forwards; animation-delay: 0.16s; }
+    .h3 { opacity: 0; animation: slideUp 0.65s ease forwards; animation-delay: 0.28s; }
+    .h4 { opacity: 0; animation: slideUp 0.65s ease forwards; animation-delay: 0.40s; }
+    .h5 { opacity: 0; animation: slideUp 0.65s ease forwards; animation-delay: 0.52s; }
+
+    /* ── Responsive ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .faq-grid  { grid-template-columns: 1fr; gap: 48px; }
+      .faq-sticky { position: static; }
+      .hero-inner { padding: 80px 20px 60px; }
+      .section { padding: 80px 20px; }
+      .section-head { margin-bottom: 48px; }
+      .why-section { padding: 80px 20px; }
+      .footer-cta { padding: 100px 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- ════════════════════════════════════════
+     NAVBAR
+════════════════════════════════════════ -->
+<nav id="nav">
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">
+        <svg width="13" height="11" viewBox="0 0 13 11" fill="none">
+          <path d="M6.5 0.5L12.5 10.5H0.5L6.5 0.5Z" fill="white"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text">Open Growth</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#services">What You Get</a></li>
+      <li><a href="#faq">FAQ</a></li>
+    </ul>
+
+    <a href="#contact" class="btn btn-primary btn-sm">Claim Free Site →</a>
+  </div>
+</nav>
+
+
+<!-- ════════════════════════════════════════
+     HERO
+════════════════════════════════════════ -->
+<section class="hero">
+  <div class="glow glow-hero"></div>
+
+  <div class="hero-inner">
+    <!-- Badge -->
+    <div class="hero-badge h1">
+      <span class="badge-dot"></span>
+      47 websites shipped. Zero dollars charged.
+    </div>
+
+    <!-- Headline -->
+    <h1 class="display h2" style="font-size: clamp(3.4rem, 8.5vw, 7.5rem); max-width: 950px; margin-bottom: 24px;">
+      We build your<br /><span style="color: var(--blue);">website.</span> Free.
+    </h1>
+
+    <!-- Sub -->
+    <p class="h3" style="font-size: clamp(1rem, 2vw, 1.2rem); color: var(--gray-5); line-height: 1.75; max-width: 540px; margin-bottom: 44px;">
+      Open Growth builds high-converting websites for serious companies at no cost.
+      When you're ready to scale — lead gen, AI tools, automation — we're already in your corner.
+    </p>
+
+    <!-- CTAs -->
+    <div class="h4" style="display: flex; flex-wrap: wrap; gap: 14px;">
+      <a href="#contact" class="btn btn-primary btn-md">Claim Your Free Site →</a>
+      <a href="#process" class="btn btn-ghost btn-md">See How It Works</a>
+    </div>
+
+    <!-- Stats -->
+    <div class="stat-row h5">
+      <div class="stat">
+        <div class="stat-value">47</div>
+        <div class="stat-label">Sites Shipped</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">5–7</div>
+        <div class="stat-label">Day Delivery</div>
+      </div>
+      <div class="stat">
+        <div class="stat-value">$0</div>
+        <div class="stat-label">Upfront, Always</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     TRUST STRIP
+════════════════════════════════════════ -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <span>Service Businesses</span>
+    <span class="trust-sep">·</span>
+    <span>Franchises</span>
+    <span class="trust-sep">·</span>
+    <span>Contractors</span>
+    <span class="trust-sep">·</span>
+    <span>Local Operators</span>
+    <span class="trust-sep">·</span>
+    <span>Commercial Cleaning</span>
+    <span class="trust-sep">·</span>
+    <span>Facilities Management</span>
+    <span class="trust-sep">·</span>
+    <span>Healthcare</span>
+    <span class="trust-sep">·</span>
+    <span>Legal</span>
+    <span class="trust-sep">·</span>
+    <span>Professional Services</span>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     PROCESS
+════════════════════════════════════════ -->
+<section class="section" id="process">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="label">The OpenBuild™ Method</p>
+      <h2 class="display" style="font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 680px;">
+        Audit to live<br />in under 10 days.
+      </h2>
+    </div>
+
+    <div class="card-grid card-cols-4">
+      <div class="card fade-up">
+        <div class="step-num">01</div>
+        <div class="step-time">Day 1</div>
+        <h3 class="card-title">We Audit</h3>
+        <p class="card-body">We analyze your online presence, competitors, and conversion gaps within 24 hours. You'll know what's costing you leads before we write a single line of code.</p>
+      </div>
+      <div class="card fade-up d1">
+        <div class="step-num">02</div>
+        <div class="step-time">Days 2–7</div>
+        <h3 class="card-title">We Build</h3>
+        <p class="card-body">Custom, conversion-optimized design built from scratch. No templates. Every page answers the four questions buyers ask before they call.</p>
+      </div>
+      <div class="card fade-up d2">
+        <div class="step-num">03</div>
+        <div class="step-time">Day 7–10</div>
+        <h3 class="card-title">We Launch</h3>
+        <p class="card-body">Your site goes live. You own the domain, the code, the content. No contracts, no retainers, no hidden fees. Zero strings.</p>
+      </div>
+      <div class="card fade-up d3">
+        <div class="step-num">04</div>
+        <div class="step-time">When you're ready</div>
+        <h3 class="card-title">We Grow</h3>
+        <p class="card-body">AI-powered lead gen, automated follow-up, full digital strategy — when you're ready to scale, we're already the team you trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     WHAT YOU GET
+════════════════════════════════════════ -->
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="label">What's Included</p>
+      <h2 class="display" style="font-size: clamp(2.4rem, 5vw, 4.2rem); max-width: 680px;">
+        Everything you need.<br />Nothing you don't.
+      </h2>
+    </div>
+
+    <div class="card-grid card-cols-3">
+
+      <!-- Custom Design -->
+      <div class="card fade-up">
+        <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="10"/>
+          <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+        </svg>
+        <h3 class="card-title">Custom Design</h3>
+        <p class="card-body">Built from scratch to your brand. No templates, no stock layouts, no shortcuts.</p>
+      </div>
+
+      <!-- Mobile-First -->
+      <div class="card fade-up d1">
+        <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="5" y="2" width="14" height="20" rx="2"/>
+          <line x1="12" y1="18" x2="12.01" y2="18"/>
+        </svg>
+        <h3 class="card-title">Mobile-First Build</h3>
+        <p class="card-body">Tested and optimized for every screen. Most buyers check you out on their phone first.</p>
+      </div>
+
+      <!-- Copy -->
+      <div class="card fade-up d2">
+        <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+          <polyline points="14 2 14 8 20 8"/>
+          <line x1="16" y1="13" x2="8" y2="13"/>
+          <line x1="16" y1="17" x2="8" y2="17"/>
+        </svg>
+        <h3 class="card-title">Conversion Copy</h3>
+        <p class="card-body">Every headline and CTA written to turn visitors into calls. Copy-first, design-second.</p>
+      </div>
+
+      <!-- Lead Capture -->
+      <div class="card fade-up d1">
+        <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+          <polyline points="22,6 12,13 2,6"/>
+        </svg>
+        <h3 class="card-title">Lead Capture</h3>
+        <p class="card-body">Forms, CTAs, and follow-up hooks built into the foundation. Leads go straight to your inbox.</p>
+      </div>
+
+      <!-- SEO -->
+      <div class="card fade-up d2">
+        <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <h3 class="card-title">Basic SEO</h3>
+        <p class="card-body">Indexed from day one. Proper structure, meta tags, schema markup, and Google Search Console setup.</p>
+      </div>
+
+      <!-- Hosting -->
+      <div class="card fade-up d3">
+        <svg class="card-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="2" y="2" width="20" height="8" rx="2"/>
+          <rect x="2" y="14" width="20" height="8" rx="2"/>
+          <line x1="6" y1="6" x2="6.01" y2="6"/>
+          <line x1="6" y1="18" x2="6.01" y2="18"/>
+        </svg>
+        <h3 class="card-title">90-Day Hosting</h3>
+        <p class="card-body">We cover the first 90 days. No setup fees, no billing surprises, no gotchas.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     WHY IT'S FREE
+════════════════════════════════════════ -->
+<div class="why-section">
+  <div class="section-inner">
+    <div class="fade-up" style="max-width: 960px;">
+      <p class="label">The Model</p>
+      <h2 class="display" style="font-size: clamp(3rem, 7.5vw, 6.5rem); margin-bottom: 36px;">
+        We win when<br />you win.
+      </h2>
+      <p style="font-size: clamp(1rem, 2vw, 1.2rem); color: #666; line-height: 1.8; max-width: 620px; margin-bottom: 24px;">
+        We build your website for free because we're betting on your growth.
+        When you're ready for AI-powered lead generation, automated follow-up, or a full digital strategy —
+        we want to already be the team you trust.
+      </p>
+      <p style="font-size: 15px; color: #444; line-height: 1.8; max-width: 540px;">
+        No lock-in. No obligation. If you never buy another thing from us, the site is yours.
+        We're just willing to make the first move.
+      </p>
+    </div>
+  </div>
+</div>
+
+
+<!-- ════════════════════════════════════════
+     TESTIMONIALS
+════════════════════════════════════════ -->
+<section class="section">
+  <div class="section-inner">
+    <div class="section-head fade-up">
+      <p class="label">Results</p>
+      <h2 class="display" style="font-size: clamp(2.4rem, 5vw, 4.2rem);">
+        What companies say<br />after we build.
+      </h2>
+    </div>
+
+    <div class="card-grid card-cols-3">
+      <div class="card fade-up" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;">
+        <p class="quote">"We went from a 2014 WordPress site to something we're proud to show enterprise clients. The whole thing took 6 days and cost us nothing."</p>
+        <div>
+          <div class="quote-name">Marcus T.</div>
+          <div class="quote-role">Facilities Manager, Denver</div>
+        </div>
+      </div>
+      <div class="card fade-up d1" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;">
+        <p class="quote">"I was skeptical about the 'free' part. Three months later we hired them for lead gen and automated follow-up. Best business decision I've made this year."</p>
+        <div>
+          <div class="quote-name">Sandra K.</div>
+          <div class="quote-role">Franchise Owner, Colorado</div>
+        </div>
+      </div>
+      <div class="card fade-up d2" style="display: flex; flex-direction: column; justify-content: space-between; min-height: 260px;">
+        <p class="quote">"Our old site was costing us contracts. Buyers bounced before they even called. Open Growth fixed that in a week. Pipeline is up and we haven't paid them a cent yet."</p>
+        <div>
+          <div class="quote-name">James R.</div>
+          <div class="quote-role">Commercial Contractor, Denver Metro</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FAQ
+════════════════════════════════════════ -->
+<section class="section" id="faq">
+  <div class="section-inner">
+    <div class="faq-grid">
+
+      <div class="fade-up">
+        <p class="label">FAQ</p>
+        <h2 class="display faq-sticky" style="font-size: clamp(2.4rem, 5vw, 4.2rem);">
+          The questions<br />everyone asks.
+        </h2>
+      </div>
+
+      <div class="faq-list fade-up d2">
+
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>Why is it actually free?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-body">We make money when you grow. Building you a great website is the most convincing proposal we can make. If we do great work, you'll want us for lead gen, AI tools, and automation. If we don't, you won't. We're betting on the former.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>What's the catch?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-body">There isn't one. You own the domain, the code, and all the content. No lock-in, no retainers, no contracts. The site is yours to keep, full stop.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>How long does it take?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-body">From our first call to a live, indexed website: 5–10 business days. We move fast because time wasted is leads lost.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>What if I never buy anything else?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-body">Then you have a high-converting website and we wish you well. No follow-up pressure, no awkward calls. We're betting you'll come back when the time is right.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>What kind of businesses do you work with?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-body">Service businesses, contractors, franchises, and local commercial operators — typically $500K–$10M in revenue who want to compete online but haven't had the time or budget to do it right.</div>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-btn" onclick="toggleFaq(this)">
+            <span>What comes after the free site?</span>
+            <svg class="faq-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+            </svg>
+          </button>
+          <div class="faq-answer">
+            <div class="faq-answer-body">When you're ready: AI-powered lead generation, automated email follow-up, lead scoring, and full digital growth strategy. These are paid services. The free site is the start of the relationship, not the end.</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FOOTER CTA
+════════════════════════════════════════ -->
+<section class="footer-cta" id="contact">
+  <div class="glow glow-footer"></div>
+  <div class="section-inner" style="position: relative;">
+    <div class="fade-up">
+      <p style="font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: #3a3a3a; margin-bottom: 28px;">
+        No cost. No contract. No catch.
+      </p>
+      <h2 class="display" style="font-size: clamp(2.8rem, 8vw, 7rem); margin-bottom: 28px;">
+        Stop losing customers<br />to a bad website.
+      </h2>
+      <p style="font-size: clamp(1rem, 2vw, 1.2rem); color: var(--gray-6); max-width: 440px; margin: 0 auto 52px; line-height: 1.75;">
+        We'll fix it. For free. Send us your current site and we'll show you what we'd build instead.
+      </p>
+      <a href="mailto:hello@opengrowth.co" class="btn btn-primary btn-lg">
+        Claim Your Free Site →
+      </a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ════════════════════════════════════════
+     FOOTER
+════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark" style="width: 22px; height: 22px;">
+        <svg width="11" height="9" viewBox="0 0 13 11" fill="none">
+          <path d="M6.5 0.5L12.5 10.5H0.5L6.5 0.5Z" fill="white"/>
+        </svg>
+      </div>
+      <span class="nav-logo-text" style="font-size: 15px;">Open Growth</span>
+    </a>
+    <ul class="footer-links">
+      <li><a href="#process">How It Works</a></li>
+      <li><a href="#services">What You Get</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="mailto:hello@opengrowth.co">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Open Growth</p>
+  </div>
+</footer>
+
+
+<!-- ════════════════════════════════════════
+     SCRIPTS
+════════════════════════════════════════ -->
+<script>
+  // Navbar scroll
+  const nav = document.getElementById('nav')
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20)
+  }, { passive: true })
+
+  // Scroll fade-up
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in')
+        io.unobserve(e.target)
+      }
+    })
+  }, { threshold: 0.1, rootMargin: '0px 0px -48px 0px' })
+
+  document.querySelectorAll('.fade-up').forEach(el => io.observe(el))
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling
+    const isOpen = btn.classList.contains('open')
+
+    document.querySelectorAll('.faq-btn.open').forEach(b => {
+      b.classList.remove('open')
+      b.nextElementSibling.style.maxHeight = null
+    })
+
+    if (!isOpen) {
+      btn.classList.add('open')
+      answer.style.maxHeight = answer.scrollHeight + 'px'
+    }
+  }
+</script>
+
+</body>
+</html>
